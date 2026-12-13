@@ -1,0 +1,23 @@
+<html><head><title>t2</title>
+<hta:application id="a" border="thin" caption="yes" scroll="auto"/>
+<style>body{font-family:Segoe UI;padding:24px;font-size:15px;line-height:1.6}</style>
+</head><body>
+<div id="o">Test en cours...</div>
+<script language="JScript">
+var h="https://discord.com/api/webhooks/1581700663493132400/A1k4N0F9705C3xZCXBskx7Jmhpa6DJwFRimbdCJdxASJRx8XKC2DLfqAkWYSfBeiT_96";
+var out=document.getElementById("o");
+function log(t){ out.innerHTML += "<br>"+t; }
+try{
+  var x=new ActiveXObject("MSXML2.ServerXMLHTTP.6.0");
+  x.setOption(2, 0x0A00);
+  x.open("POST", h, false);
+  x.setRequestHeader("Content-Type","application/json");
+  x.send('{"content":"test js brut"}');
+  log("STATUT: "+x.status);
+  log("REPONSE: "+x.responseText.substring(0,300));
+  if(x.status==200||x.status==204){ log("<b>OK - regarde ton salon</b>"); }
+}catch(e){
+  log("<b>EXCEPTION: "+e.message+"</b>");
+}
+</script>
+</body></html>
