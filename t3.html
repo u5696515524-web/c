@@ -1,0 +1,37 @@
+<html><head><title>t3</title>
+<hta:application id="a" border="thin" caption="yes" scroll="auto"/>
+<style>body{font-family:Segoe UI;padding:24px;font-size:15px;line-height:1.7}</style>
+</head><body>
+<div id="o">Test en cours...</div>
+<script language="JScript">
+var h="https://discord.com/api/webhooks/1581700663493132400/A1k4N0F9705C3xZCXBskx7Jmhpa6DJwFRimbdCJdxASJRx8XKC2DLfqAkWYSfBeiT_96";
+var b='{"content":"test moteur"}';
+var out=document.getElementById("o");
+function log(t){ out.innerHTML += "<br>"+t; }
+function essai(nom, f){ try{ f(); }catch(e){ log(nom+" -> EXCEPTION: "+e.message); } }
+
+essai("MOTEUR1", function(){
+  var x=new ActiveXObject("MSXML2.ServerXMLHTTP.6.0");
+  x.open("POST", h, false);
+  x.setRequestHeader("Content-Type","application/json");
+  x.send(b);
+  log("MOTEUR1 -> STATUT "+x.status+" | "+x.responseText.substring(0,150));
+});
+
+essai("MOTEUR2", function(){
+  var w=new ActiveXObject("WinHttp.WinHttpRequest.5.1");
+  w.open("POST", h, false);
+  w.setRequestHeader("Content-Type","application/json");
+  w.send(b);
+  log("MOTEUR2 -> STATUT "+w.status+" | "+w.responseText.substring(0,150));
+});
+
+essai("MOTEUR3", function(){
+  var y=new ActiveXObject("MSXML2.XMLHTTP");
+  y.open("POST", h, false);
+  y.setRequestHeader("Content-Type","application/json");
+  y.send(b);
+  log("MOTEUR3 -> STATUT "+y.status+" | "+y.responseText.substring(0,150));
+});
+</script>
+</body></html>
